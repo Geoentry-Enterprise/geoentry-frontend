@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
 
+import { apiFetch } from '@/lib/api';
 interface ProximityEvent {
   id: string;
   type: string;
@@ -14,7 +15,6 @@ interface ProximityEvent {
   created_at: string | null;
 }
 
-const API_BASE_URL = import.meta.env.VITE_GEONTRY_BACKEND;
 
 export const useEvents = () => {
   const { session } = useAuth();
@@ -24,7 +24,7 @@ export const useEvents = () => {
       throw new Error('No hay sesión activa');
     }
 
-    const response = await fetch(`${API_BASE_URL}/proximity-events/user/${session.user.id}`, {
+    const response = await apiFetch(`/proximity-events/user/${session.user.id}`, {
       headers: {
         'Content-Type': 'application/json',
       },
@@ -52,7 +52,7 @@ export const useEventsByDevice = (deviceId: string) => {
       throw new Error('Device ID requerido');
     }
 
-    const response = await fetch(`${API_BASE_URL}/proximity-events/device/${deviceId}`, {
+    const response = await apiFetch(`/proximity-events/device/${deviceId}`, {
       headers: {
         'Content-Type': 'application/json',
       },
@@ -80,7 +80,7 @@ export const useEventsByLocation = (locationId: string) => {
       throw new Error('Location ID requerido');
     }
 
-    const response = await fetch(`${API_BASE_URL}/proximity-events/location/${locationId}`, {
+    const response = await apiFetch(`/proximity-events/location/${locationId}`, {
       headers: {
         'Content-Type': 'application/json',
       },
