@@ -20,7 +20,7 @@ export const useFilteredAnalytics = () => {
   const filteredData: FilteredAnalyticsData = useMemo(() => {
     const now = new Date();
     let startDate: Date;
-    let endDate = now;
+    const endDate = now;
 
     switch (dateRange) {
       case '7d':
