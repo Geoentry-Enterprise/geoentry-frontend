@@ -24,8 +24,8 @@ import {
 } from "@/components/ui/select";
 import { useToast } from '@/hooks/use-toast';
 
-const API_BASE_URL = import.meta.env.VITE_GEONTRY_BACKEND || 'http://localhost:3000';
 
+import { apiFetch } from '@/lib/api';
 type HouseholdMember = Database['public']['Tables']['household_members']['Row'] & {
   profiles: { full_name: string; email: string; avatar_url: string | null } | null;
   households: { name: string } | null;
@@ -52,7 +52,7 @@ export default function Family() {
     
     setIsLoading(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/households/user/${session.user.id}/members`);
+      const response = await apiFetch(`/households/user/${session.user.id}/members`);
       if (!response.ok) {
         throw new Error('Error al obtener los miembros del hogar');
       }
@@ -76,7 +76,7 @@ export default function Family() {
 
     setIsInviting(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/households/${householdId}/members`, {
+      const response = await apiFetch(`/households/${householdId}/members`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
