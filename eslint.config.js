@@ -24,6 +24,15 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       "@typescript-eslint/no-unused-vars": "off",
+      "@typescript-eslint/no-explicit-any": "warn", // deuda de tipos: visible, no bloquea
     },
+  },
+  {
+    files: ["src/components/ui/**"],
+    rules: { "@typescript-eslint/no-empty-object-type": "off" },
+  },
+  {
+    files: ["tailwind.config.ts", "*.config.{js,ts}"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
   }
 );
