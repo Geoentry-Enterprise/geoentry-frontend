@@ -10,6 +10,7 @@ import { supabase } from '@/supabase/client';
 
 
 import { apiFetch } from '@/lib/api';
+import PrivacyCard from '@/components/PrivacyCard';
 export default function Profile() {
   const { user, session } = useAuth();
   const { toast } = useToast();
@@ -155,6 +156,8 @@ export default function Profile() {
           </form>
         </CardContent>
       </Card>
+
+      <PrivacyCard />
     </div>
   );
 }
