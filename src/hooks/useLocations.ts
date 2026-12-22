@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
 
+import { apiFetch } from '@/lib/api';
 interface Location {
   id: string;
   name: string;
@@ -19,7 +20,6 @@ interface Location {
   };
 }
 
-const API_BASE_URL = import.meta.env.VITE_GEONTRY_BACKEND;
 
 export const useLocations = () => {
   const { session } = useAuth();
@@ -29,7 +29,7 @@ export const useLocations = () => {
       throw new Error('No hay sesión activa');
     }
 
-    const response = await fetch(`${API_BASE_URL}/locations/user/${session.user.id}`, {
+    const response = await apiFetch(`/locations/user/${session.user.id}`, {
       headers: {
         'Content-Type': 'application/json',
       },

@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
 
+import { apiFetch } from '@/lib/api';
 interface Sensor {
   id: string;
   name: string;
@@ -11,7 +12,6 @@ interface Sensor {
   updated_at: string;
 }
 
-const API_BASE_URL = import.meta.env.VITE_GEONTRY_BACKEND;
 
 export const useSensors = () => {
   const { session } = useAuth();
@@ -21,7 +21,7 @@ export const useSensors = () => {
       throw new Error('No hay sesión activa');
     }
 
-    const response = await fetch(`${API_BASE_URL}/sensors/user/${session.user.id}`, {
+    const response = await apiFetch(`/sensors/user/${session.user.id}`, {
       headers: {
         'Content-Type': 'application/json',
       },

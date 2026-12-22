@@ -8,8 +8,9 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/supabase/client';
 
-const API_BASE_URL = import.meta.env.VITE_GEONTRY_BACKEND || 'http://localhost:3000';
 
+import { apiFetch } from '@/lib/api';
+import PrivacyCard from '@/components/PrivacyCard';
 export default function Profile() {
   const { user, session } = useAuth();
   const { toast } = useToast();
@@ -33,7 +34,7 @@ export default function Profile() {
     setIsSaving(true);
     try {
       // 1. Update in the backend (Postgres profiles table)
-      const response = await fetch(`${API_BASE_URL}/users/${session.user.id}`, {
+      const response = await apiFetch(`/users/${session.user.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -155,6 +156,8 @@ export default function Profile() {
           </form>
         </CardContent>
       </Card>
+
+      <PrivacyCard />
     </div>
   );
 }

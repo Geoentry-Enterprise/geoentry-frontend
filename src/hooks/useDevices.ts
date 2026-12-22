@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/contexts/AuthContext';
 import { useEventsByDevice } from '@/hooks/useEvents';
 
+import { apiFetch } from '@/lib/api';
 interface Device {
   id: string;
   name: string;
@@ -23,7 +24,6 @@ interface Device {
   }>;
 }
 
-const API_BASE_URL = import.meta.env.VITE_GEONTRY_BACKEND;
 
 export const useDevices = () => {
   const { session } = useAuth();
@@ -33,7 +33,7 @@ export const useDevices = () => {
       throw new Error('No hay sesión activa');
     }
 
-    const response = await fetch(`${API_BASE_URL}/devices/user/${session.user.id}`, {
+    const response = await apiFetch(`/devices/user/${session.user.id}`, {
       headers: {
         'Content-Type': 'application/json',
       },
