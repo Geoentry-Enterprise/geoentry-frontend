@@ -83,3 +83,8 @@ Si deseas contribuir al proyecto, sigue estos pasos:
 ## Licencia
 
 Este proyecto está bajo la licencia [MIT](LICENSE).
+## Variables de entorno
+Copia `.env.example` a `.env`. Las variables `VITE_*` se incrustan en el JavaScript del navegador al compilar, asi que **nunca** pongas secretos en ellas. En Vercel, tras cambiarlas hay que **redesplegar** (no basta reiniciar).
+
+## Calidad
+`npm run lint`, `npx tsc -p tsconfig.app.json --noEmit` y `npm run build` se ejecutan en el CI. Las llamadas al backend pasan por `src/lib/api.ts` (`apiFetch`), que anade el token de Supabase.
