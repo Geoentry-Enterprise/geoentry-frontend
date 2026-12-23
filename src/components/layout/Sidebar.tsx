@@ -32,7 +32,7 @@ const navigationItems = [
   { name: 'Mi Perfil', href: '/perfil', icon: User },
 ];
 
-export function Sidebar() {
+export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const location = useLocation();
   const { user } = useAuth();
   const { logout, loading } = useLogout();
@@ -43,7 +43,7 @@ export function Sidebar() {
   };
 
   return (
-    <div className="w-64 h-screen bg-geo-gray border-r border-geo-gray-light flex flex-col flex-shrink-0">
+    <div className="w-full h-full bg-geo-gray flex flex-col">
       {/* Logo */}
       <div className="p-6 border-b border-geo-gray-light">
         <div className="flex items-center">
@@ -56,7 +56,7 @@ export function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-4">
+      <nav className="flex-1 p-4 overflow-y-auto">
         <ul className="space-y-2">
           {navigationItems.map((item) => {
             const isActive = location.pathname === item.href;
@@ -64,6 +64,7 @@ export function Sidebar() {
               <li key={item.name}>
                 <Link
                   to={item.href}
+                  onClick={onNavigate}
                   className={cn(
                     "flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors",
                     isActive
@@ -114,5 +115,14 @@ export function Sidebar() {
         </button>
       </div>
     </div>
+  );
+}
+
+/** Barra lateral fija: solo en pantallas grandes (en móvil se abre como cajón desde el encabezado). */
+export function Sidebar() {
+  return (
+    <aside className="hidden lg:block w-64 h-screen border-r border-geo-gray-light flex-shrink-0">
+      <SidebarContent />
+    </aside>
   );
 }
