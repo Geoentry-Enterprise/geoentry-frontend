@@ -66,29 +66,29 @@ export default function Dashboard() {
             value="resumen" 
             className="flex items-center text-geo-text-muted data-[state=active]:bg-geo-gray-light data-[state=active]:text-white"
           >
-            <Home className="h-4 w-4 mr-2" />
-            Resumen
+            <Home className="h-4 w-4 sm:mr-2" />
+            <span className="sr-only sm:not-sr-only">Resumen</span>
           </TabsTrigger>
           <TabsTrigger 
             value="mapa" 
             className="flex items-center text-geo-text-muted data-[state=active]:bg-geo-gray-light data-[state=active]:text-white"
           >
-            <Map className="h-4 w-4 mr-2" />
-            Mapa
+            <Map className="h-4 w-4 sm:mr-2" />
+            <span className="sr-only sm:not-sr-only">Mapa</span>
           </TabsTrigger>
           <TabsTrigger 
             value="analiticas" 
             className="flex items-center text-geo-text-muted data-[state=active]:bg-geo-gray-light data-[state=active]:text-white"
           >
-            <BarChart className="h-4 w-4 mr-2" />
-            Analíticas
+            <BarChart className="h-4 w-4 sm:mr-2" />
+            <span className="sr-only sm:not-sr-only">Analíticas</span>
           </TabsTrigger>
           <TabsTrigger 
             value="actividad" 
             className="flex items-center text-geo-text-muted data-[state=active]:bg-geo-gray-light data-[state=active]:text-white"
           >
-            <Activity className="h-4 w-4 mr-2" />
-            Actividad
+            <Activity className="h-4 w-4 sm:mr-2" />
+            <span className="sr-only sm:not-sr-only">Actividad</span>
           </TabsTrigger>
         </TabsList>
 
